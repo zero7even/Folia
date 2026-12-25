@@ -11,7 +11,7 @@ index 0000000000000000000000000000000000000000..11111111111111111111111111111111
 --- a/src/main/java/org/bukkit/event/inventory/InventoryType.java
 +++ b/src/main/java/org/bukkit/event/inventory/InventoryType.java
 @@ -130,8 +130,8 @@ public enum InventoryType {
-      * The ender chest inventory, with 27 slots.
+      * The ender chest inventory, with 54 slots.
       */
 -    ENDER_CHEST(27, "Ender Chest", MenuType.GENERIC_9X3),
 +    ENDER_CHEST(54, "Ender Chest", MenuType.GENERIC_9X6), // Folia - native 54-slot ender chest
