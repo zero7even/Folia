@@ -7,7 +7,7 @@ Keep InventoryType metadata aligned with the native six-row player ender
 chest so API consumers see the correct default size and menu type.
 
 diff --git a/src/main/java/org/bukkit/event/inventory/InventoryType.java b/src/main/java/org/bukkit/event/inventory/InventoryType.java
-index 0000000000000000000000000000000000000000..1111111111111111111111111111111111111111 100644
+index f1fe88f8beb04944f6be8e3be9bef2d8eaddb15d..1111111111111111111111111111111111111111 100644
 --- a/src/main/java/org/bukkit/event/inventory/InventoryType.java
 +++ b/src/main/java/org/bukkit/event/inventory/InventoryType.java
 @@ -81,4 +81,4 @@ public enum InventoryType {
