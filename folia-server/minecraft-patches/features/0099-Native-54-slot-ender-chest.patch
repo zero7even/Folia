@@ -1,0 +1,46 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Zero7even <zero7even@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 19:00:00 +0100
+Subject: [PATCH] Expand native player ender chest to 54 slots
+
+Make the player's real PlayerEnderChestContainer hold 54 slots and open
+that same container through the native six-row chest menu. Existing
+EnderItems data in slots 0-26 remains in place; the extra slots are
+serialized by the existing player-data path.
+
+diff --git a/net/minecraft/world/inventory/PlayerEnderChestContainer.java b/net/minecraft/world/inventory/PlayerEnderChestContainer.java
+index 4df3a32faf85595372f4b250482d852c985ea3ab..c0b4c19b00000000000000000000000000000000 100644
+--- a/net/minecraft/world/inventory/PlayerEnderChestContainer.java
++++ b/net/minecraft/world/inventory/PlayerEnderChestContainer.java
+@@ -26,7 +26,8 @@ public class PlayerEnderChestContainer extends SimpleContainer {
+     }
+
+     public PlayerEnderChestContainer(Player owner) {
+-        super(27);
++        super(54); // Folia - native 54-slot player ender chest
+         this.owner = owner;
+         // CraftBukkit end
+     }
+diff --git a/net/minecraft/world/level/block/EnderChestBlock.java b/net/minecraft/world/level/block/EnderChestBlock.java
+index 34e6bb7d246f065698def3b1f7a0d237f304f2aa..849b822fd842a9c66d255ff7cb53555e2a375c12 100644
+--- a/net/minecraft/world/level/block/EnderChestBlock.java
++++ b/net/minecraft/world/level/block/EnderChestBlock.java
+@@ -83,7 +83,20 @@ public class EnderChestBlock extends AbstractChestBlock<EnderChestBlockEntity> i
+             // Paper start - Fix InventoryOpenEvent cancellation - moved up;
+             container.setActiveChest(enderChest); // Needs to happen before ChestMenu.threeRows as it is required for opening animations
+             if (level instanceof ServerLevel serverLevel && player.openMenu(
+-                new SimpleMenuProvider((containerId, inventory, p) -> ChestMenu.threeRows(containerId, inventory, container), CONTAINER_TITLE)
++                // Folia start - native 54-slot player ender chest
++                new SimpleMenuProvider((containerId, inventory, p) -> new ChestMenu(
++                    net.minecraft.world.inventory.MenuType.GENERIC_9x6,
++                    containerId,
++                    inventory,
++                    container,
++                    6
++                ), CONTAINER_TITLE)
++                // Folia end - native 54-slot player ender chest
+             ).isPresent()) {
+             // Paper end - Fix InventoryOpenEvent cancellation - moved up;
+                 player.awardStat(Stats.OPEN_ENDERCHEST);
+                 PiglinAi.angerNearbyPiglins(serverLevel, player, true);
+             }
