@@ -1,0 +1,20 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Zero7even <zero7even@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 19:05:00 +0100
+Subject: [PATCH] Expose the 54-slot ender chest through Bukkit API
+
+Keep InventoryType metadata aligned with the native six-row player ender
+chest so API consumers see the correct default size and menu type.
+
+diff --git a/src/main/java/org/bukkit/event/inventory/InventoryType.java b/src/main/java/org/bukkit/event/inventory/InventoryType.java
+index 0000000000000000000000000000000000000000..1111111111111111111111111111111111111111 100644
+--- a/src/main/java/org/bukkit/event/inventory/InventoryType.java
++++ b/src/main/java/org/bukkit/event/inventory/InventoryType.java
+@@ -130,8 +130,8 @@ public enum InventoryType {
+      * The ender chest inventory, with 27 slots.
+      */
+-    ENDER_CHEST(27, "Ender Chest", MenuType.GENERIC_9X3),
++    ENDER_CHEST(54, "Ender Chest", MenuType.GENERIC_9X6), // Folia - native 54-slot ender chest
+     /**
+      * An anvil inventory, with 2 CRAFTING slots and 1 RESULT slot
+      */
