@@ -14,7 +14,7 @@ index 4df3a32faf85595372f4b250482d852c985ea3ab..c0b4c19b000000000000000000000000
 +++ b/net/minecraft/world/inventory/PlayerEnderChestContainer.java
 @@ -26,7 +26,7 @@ public class PlayerEnderChestContainer extends SimpleContainer {
      }
-
+ 
      public PlayerEnderChestContainer(Player owner) {
 -        super(27);
 +        super(54); // Folia - native 54-slot player ender chest
