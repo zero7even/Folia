@@ -12,7 +12,7 @@ diff --git a/net/minecraft/world/inventory/PlayerEnderChestContainer.java b/net/
 index 4df3a32faf85595372f4b250482d852c985ea3ab..c0b4c19b00000000000000000000000000000000 100644
 --- a/net/minecraft/world/inventory/PlayerEnderChestContainer.java
 +++ b/net/minecraft/world/inventory/PlayerEnderChestContainer.java
-@@ -26,7 +26,8 @@ public class PlayerEnderChestContainer extends SimpleContainer {
+@@ -26,7 +26,7 @@ public class PlayerEnderChestContainer extends SimpleContainer {
      }
 
      public PlayerEnderChestContainer(Player owner) {
