@@ -10,8 +10,9 @@ diff --git a/src/main/java/org/bukkit/event/inventory/InventoryType.java b/src/m
 index f1fe88f8beb04944f6be8e3be9bef2d8eaddb15d..1111111111111111111111111111111111111111 100644
 --- a/src/main/java/org/bukkit/event/inventory/InventoryType.java
 +++ b/src/main/java/org/bukkit/event/inventory/InventoryType.java
-@@ -81,4 +81,4 @@ public enum InventoryType {
-      * The ender chest inventory, with 54 slots.
+@@ -81,8 +81,8 @@ public enum InventoryType {
+-     * The ender chest inventory, with 27 slots.
++     * The ender chest inventory, with 54 slots.
       */
 -    ENDER_CHEST(27, "Ender Chest", MenuType.GENERIC_9X3),
 +    ENDER_CHEST(54, "Ender Chest", MenuType.GENERIC_9X6), // Folia - native 54-slot ender chest
