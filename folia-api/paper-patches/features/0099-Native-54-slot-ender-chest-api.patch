@@ -10,7 +10,7 @@ diff --git a/src/main/java/org/bukkit/event/inventory/InventoryType.java b/src/m
 index 0000000000000000000000000000000000000000..1111111111111111111111111111111111111111 100644
 --- a/src/main/java/org/bukkit/event/inventory/InventoryType.java
 +++ b/src/main/java/org/bukkit/event/inventory/InventoryType.java
-@@ -130,8 +130,8 @@ public enum InventoryType {
+@@ -81,4 +81,4 @@ public enum InventoryType {
       * The ender chest inventory, with 54 slots.
       */
 -    ENDER_CHEST(27, "Ender Chest", MenuType.GENERIC_9X3),
