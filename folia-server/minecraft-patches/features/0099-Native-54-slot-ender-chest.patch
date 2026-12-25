@@ -25,7 +25,7 @@ diff --git a/net/minecraft/world/level/block/EnderChestBlock.java b/net/minecraf
 index 34e6bb7d246f065698def3b1f7a0d237f304f2aa..849b822fd842a9c66d255ff7cb53555e2a375c12 100644
 --- a/net/minecraft/world/level/block/EnderChestBlock.java
 +++ b/net/minecraft/world/level/block/EnderChestBlock.java
-@@ -83,7 +83,20 @@ public class EnderChestBlock extends AbstractChestBlock<EnderChestBlockEntity> i
+@@ -83,9 +83,17 @@ public class EnderChestBlock extends AbstractChestBlock<EnderChestBlockEntity> i
              // Paper start - Fix InventoryOpenEvent cancellation - moved up;
              container.setActiveChest(enderChest); // Needs to happen before ChestMenu.threeRows as it is required for opening animations
              if (level instanceof ServerLevel serverLevel && player.openMenu(
