@@ -69,7 +69,7 @@
              }
              into("build/docs/javadoc")
 
-@@ -264,4 +264,4 @@
+@@ -280,4 +280,4 @@
      outputFile.set(layout.buildDirectory.file("apiVersioning.json"))
 -    projectVersion.set(project.version.toString())
 +    projectVersion.set(rootProject.providers.gradleProperty("mcVersion"))
