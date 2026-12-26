@@ -68,3 +68,10 @@
                  include("**/doc-files/**")
              }
              into("build/docs/javadoc")
+
+@@ -248,4 +248,4 @@
+     outputFile.set(layout.buildDirectory.file("apiVersioning.json"))
+-    projectVersion.set(project.version.toString())
++    projectVersion.set(rootProject.providers.gradleProperty("mcVersion"))
+     apiVersion.set(rootProject.providers.gradleProperty("apiVersion"))
+ }
