@@ -45,6 +45,15 @@
          }
      }
  }
+@@ -177,7 +_,7 @@
+ 
+ val generateApiVersioningFile = tasks.register<GenerateApiVersioningFile>("generateApiVersioningFile") {
+     outputFile.set(layout.buildDirectory.file("apiVersioning.json"))
+-    projectVersion.set(project.version.toString())
++    projectVersion.set(rootProject.providers.gradleProperty("mcVersion"))
+     apiVersion.set(rootProject.providers.gradleProperty("apiVersion"))
+ }
+ 
 @@ -193,7 +_,7 @@
  
  tasks.withType<Javadoc>().configureEach {
@@ -68,10 +77,3 @@
                  include("**/doc-files/**")
              }
              into("build/docs/javadoc")
-
-@@ -280,4 +280,4 @@
-     outputFile.set(layout.buildDirectory.file("apiVersioning.json"))
--    projectVersion.set(project.version.toString())
-+    projectVersion.set(rootProject.providers.gradleProperty("mcVersion"))
-     apiVersion.set(rootProject.providers.gradleProperty("apiVersion"))
- }
